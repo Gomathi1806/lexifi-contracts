@@ -739,8 +739,9 @@ masked, and for all but `LexifiComplianceAdapter` the metadata hash matches too.
 | LexifiComplianceAdapter | `0xE59FB4347CA17Aa94BBD62eBB9921877B06b68eE` | none |
 | LexifiAllowlistChecker | `0x3882cD541634b99DabB5443Dc0DC67Ba4eDe94bc` | Safe |
 
-Safe `0x17ae269e27524E82F29ca76Cb39A151A90a34B7e`, 1-of-1, signer
-`0x4122c8b8080c8960F52d3D1cCb3A8d85EFF1f039`. The hook's `requireApproval` is `false`.
+Safe `0x17ae269e27524E82F29ca76Cb39A151A90a34B7e`, 2-of-3 (confirmed on-chain
+2026-12-24), signers `0x4122c8b8080c8960F52d3D1cCb3A8d85EFF1f039`,
+`0xD17D756155E2372b40C7338f2C7DBeab6b41Aae9` and `0xb469223d231c1a0da6b18f9e8e3099364a846d68`. The hook's `requireApproval` is `false`.
 `LexifiAllowlistChecker` binds no tokens, so it denies every address until the Safe calls
 `bindToken`.
 
@@ -926,7 +927,7 @@ shipped with a passing test.
 | ThresholdPolicy gates liquidity on tier alone | Through the hook, a RETAIL address denied a large swap can still add liquidity | Closed on the Permissioned Pools path by `liquidityRequiresSwap` (on by default). Closing it in the policy would change what the policy means |
 | The Permissioned Pools path is size-blind and silent | `checkAllowlist` gets no pool id, operation or amount, and is `view` | Pools that need amount rules or the audit trail use `LexifiHook` directly |
 | Coinbase Verifications exist only on Base | On any other chain `CoinbaseEASProvider` returns tier 0 for everyone and the stack fails closed | Use `SelfAttestationProvider` off Base; confirmed necessary on Robinhood Chain (2026-09-07) |
-| One Safe holds every admin right | The Safe's threshold is 1-of-1, so a single signer controls ownership and pool admin | Raise the Safe to a multi-signer threshold with signers on separate devices |
+| One Safe holds every admin right | Ownership and pool admin sit behind one 2-of-3 Safe, so two compromised signers would control both | Two signatures are required for every owner action since 2026-11-06 |
 | Policy contracts are trusted | A malicious policy can admit anyone or brick a pool | `requireApproval` plus the owner's approved-policy list; currently `requireApproval = false` |
 | Immutable policies | A logic bug means a new policy and re-pointed pools | V3 keeps configuration in `LexifiPolicyConfig`, so no configuration migration is needed |
 | No caching in the hook | Every check makes several external calls | Policies can cache internally |

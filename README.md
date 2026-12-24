@@ -87,7 +87,7 @@ Confirmed on-chain 2026-09-11. Integrators should take addresses from
 | LexifiAllowlistChecker | [`0x3882cD541634b99DabB5443Dc0DC67Ba4eDe94bc`](https://basescan.org/address/0x3882cD541634b99DabB5443Dc0DC67Ba4eDe94bc) | Safe | No tokens bound, so it denies every address until the Safe binds one |
 
 Safe: [`0x17ae269e27524E82F29ca76Cb39A151A90a34B7e`](https://app.safe.global/base:0x17ae269e27524E82F29ca76Cb39A151A90a34B7e),
-1-of-1. Owner-only calls go through Safe Transaction Builder, never a deployer key.
+2-of-3 (threshold raised 2026-11-06, confirmed on-chain 2026-12-24). Owner-only calls go through Safe Transaction Builder, never a deployer key.
 
 **Live pools**
 
